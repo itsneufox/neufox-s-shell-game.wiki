@@ -17,7 +17,7 @@ ShellGame_SetTableLevels(tableid, 1, SHELLGAME_UNLIMITED);
 ShellGame_SetTableCapacity(tableid, 1);
 ```
 
-Separate tables can run at the same time. Capacity is per table; it does not limit the server globally.
+Separate tables can run at the same time. Capacity is per table. It does not limit the server globally.
 
 ## Tables
 
@@ -49,10 +49,10 @@ The table angle is set during creation.
 | --- | --- | --- |
 | Economy | `ShellGame_SetTableEconomy(tableid, baseStake, Float:payoutMultiplier)` | Sets the default stake base and win multiplier. |
 | Level range | `ShellGame_SetTableLevels(tableid, startLevel, maxLevel = 0)` | `maxLevel = 0` means unlimited. |
-| Same-table concurrency | `ShellGame_SetTableCapacity(tableid, capacity = 0)` | The shipped default is `1`; `0` means unlimited for this table. |
+| Same-table concurrency | `ShellGame_SetTableCapacity(tableid, capacity = 0)` | The shipped default is `1`. `0` means unlimited for this table. |
 | Shuffle difficulty | `ShellGame_SetTableDifficulty(tableid, baseShuffles, shufflesPerLevel, maxShuffles, baseSwapMs, minSwapMs, Float:speedPerLevel)` | `maxShuffles = 0` uses only the compile-time safety cap. |
-| Phase timings | `ShellGame_SetTableTimings(tableid, previewMs, lowerMs, swapPauseMs, choiceMs, revealMs, betweenRoundsMs)` | Times are milliseconds; `choiceMs` and `betweenRoundsMs` must be positive. |
-| Fake movements | `ShellGame_SetTableFakeChance(tableid, percent)` | Accepts `0`–`100`; `0` disables feints. |
+| Phase timings | `ShellGame_SetTableTimings(tableid, previewMs, lowerMs, swapPauseMs, choiceMs, revealMs, betweenRoundsMs)` | Times are milliseconds. `choiceMs` and `betweenRoundsMs` must be positive. |
+| Fake movements | `ShellGame_SetTableFakeChance(tableid, percent)` | Accepts `0` through `100`. `0` disables feints. |
 
 All setters return `false` for an invalid table or invalid values.
 
@@ -65,7 +65,7 @@ All setters return `false` for an invalid table or invalid values.
 | `ShellGame_GetTableActivePlayers(tableid)` | Active sessions on the table. |
 | `ShellGame_GetTableMaxLevel(tableid)` | Maximum level, or `0` when unlimited. |
 | `ShellGame_GetTableFakeChance(tableid)` | Fake-movement percentage, or `-1` for an invalid table. |
-| `ShellGame_GetTablePosition(tableid, &Float:x, &Float:y, &Float:z, &Float:angle)` | Writes the table centre and angle; returns success. |
+| `ShellGame_GetTablePosition(tableid, &Float:x, &Float:y, &Float:z, &Float:angle)` | Writes the table centre and angle, then returns success. |
 
 ## Player sessions
 
@@ -74,11 +74,11 @@ All setters return `false` for an invalid table or invalid values.
 | Function | Use | Important behavior |
 | --- | --- | --- |
 | `ShellGame_Start(playerid, tableid, requireProximity = true)` | Start the normal round at the table's configured starting level. | Charges the current quote and returns `true` only when the scene is ready. |
-| `ShellGame_StartAtLevel(playerid, tableid, level, requireProximity = true)` | Trusted admin/testing start at a specific level. | Charges that level's real stake; it does not simulate skipped levels. |
+| `ShellGame_StartAtLevel(playerid, tableid, level, requireProximity = true)` | Trusted admin/testing start at a specific level. | Charges that level's real stake. It does not simulate skipped levels. |
 | `ShellGame_Select(playerid, E_SHELLGAME_SLOT:slot)` | Lock a selection during the selecting phase. | Returns `false` outside selection or for an invalid slot. |
 | `ShellGame_Continue(playerid)` | Start the next level after a win. | Requires a valid next-round quote. |
 | `ShellGame_Stop(playerid)` | Stop between rounds or forfeit an unresolved paid round. | Refuses after the result is immutable. |
-| `ShellGame_Void(playerid)` | Abort because trusted gamemode code detected a failure. | Refunds a live stake; do not expose it as a player cancel command. |
+| `ShellGame_Void(playerid)` | Abort because trusted gamemode code detected a failure. | Refunds a live stake. Do not expose it as a player cancel command. |
 
 The normal manual-control flow is:
 
@@ -93,7 +93,7 @@ ShellGame_Stop(playerid);
 
 ### Read player state
 
-Use `ShellGame_GetPlayerState(playerid)` to decide which action is valid; do not infer the session phase from position or camera state.
+Use `ShellGame_GetPlayerState(playerid)` to decide which action is valid. Do not infer the session phase from position or camera state.
 
 | Function | Returns |
 | --- | --- |
@@ -118,7 +118,7 @@ Without overrides, the include uses GTA money. Custom economies have two separat
 
 | Callback | Purpose | Return value |
 | --- | --- | --- |
-| `OnShellGameGetStake(playerid, tableid, level)` | Calculate the stake for a level. | A non-negative amount; negative values become zero. |
+| `OnShellGameGetStake(playerid, tableid, level)` | Calculate the stake for a level. | A non-negative amount. Negative values become zero. |
 | `OnShellGameCanPay(playerid, tableid, amount)` | Check funds before payment. | Non-zero when the player can pay. |
 
 ### Commit money changes
@@ -149,7 +149,7 @@ Only acknowledge after the obligation has actually been settled or persisted. Be
 
 ## Events
 
-All event callbacks are optional and already forwarded by the include. Use them for UI, logging, analytics, and account integration; use the player API for actions.
+All event callbacks are optional and already forwarded by the include. Use them for UI, logging, analytics, and account integration. Use the player API for actions.
 
 ### Table and area lifecycle
 
@@ -166,7 +166,7 @@ All event callbacks are optional and already forwarded by the include. Use them 
 | --- | --- | --- |
 | `OnShellGameRoundStart(playerid, tableid, level, stake)` | A paid round begins. | Charged stake and level. |
 | `OnShellGameShuffleComplete(playerid, tableid, level)` | Shuffling finishes. | The player may now choose. |
-| `OnShellGameChoiceLocked(playerid, tableid, level, selectedSlot, responseMs, selectorMoves)` | A choice is confirmed or times out. | Timeout uses `INVALID_SHELLGAME_SLOT`; the ball slot is intentionally hidden here. |
+| `OnShellGameChoiceLocked(playerid, tableid, level, selectedSlot, responseMs, selectorMoves)` | A choice is confirmed or times out. | Timeout uses `INVALID_SHELLGAME_SLOT`. The ball slot is intentionally hidden here. |
 | `OnShellGameResult(playerid, tableid, level, selectedSlot, ballSlot, result, stake, returnAmount)` | The immutable result is settled. | Result, correct slot, stake, and credited return. |
 | `OnShellGameLevelUp(playerid, tableid, newLevel)` | A win advances the player. | The next level before its stake is charged. |
 

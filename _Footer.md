@@ -1,0 +1,1 @@
+[Source repository](https://github.com/itsneufox/neufox-s-shell-game) · [API reference](API-Reference) · [Troubleshooting](Troubleshooting) · [Report an issue](https://github.com/itsneufox/neufox-s-shell-game/issues)

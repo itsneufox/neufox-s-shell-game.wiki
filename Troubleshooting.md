@@ -42,6 +42,6 @@ Expected anti-cheat behavior. It is removed once the preview shell closes and re
 
 ## Unlimited run ended
 
-Log `OnShellGameResult` and `OnShellGameEnd`. `SHELLGAME_END_COMPLETED` means the configured/numeric limit was reached; `SHELLGAME_END_INTERNAL_ERROR` is an object, timer, presentation, economy, or invariant failure, not a level cap.
+Log `OnShellGameResult` and `OnShellGameEnd`. `SHELLGAME_END_COMPLETED` means the configured or numeric limit was reached. `SHELLGAME_END_INTERNAL_ERROR` is an object, timer, presentation, economy, or invariant failure, not a level cap.
 
 > **Documentation note:** This documentation was prepared with assistance from an LLM and manually reviewed. Mistakes can still happen. If you find an error, please open an issue in the repository with the relevant page and suggested correction.

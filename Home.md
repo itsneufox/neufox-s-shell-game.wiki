@@ -6,8 +6,8 @@ A reusable shell-game include for open.mp gamemodes. It uses Incognito's Streame
 
 Requirements:
 
-- open.mp;
-- Streamer plugin and `streamer.inc` from the same release;
+- open.mp
+- Streamer plugin and `streamer.inc` from the same release
 - Pawn 3.10.11 or a compatible compiler.
 
 Copy `shellgame.inc` into your compiler's include path:
