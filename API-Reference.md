@@ -195,6 +195,11 @@ Define options before `#include <shellgame>`:
 #define SHELLGAME_DISABLE_DEFAULT_PRESENTATION
 ```
 
+`SHELLGAME_DISABLE_DEFAULT_SHUFFLE_ANIMATIONS` disables the dealer's shuffle
+animation; it does not enable a player shuffle animation. Players remain still
+during shuffling by default. `SHELLGAME_DISABLE_DEFAULT_EXIT_ANIMATIONS` also
+disables the player's exit animation and the dealer's exit animation.
+
 The include also exposes `SHELLGAME_*` defaults for models, colours, sounds, animations, timings, distances, economy, difficulty, fake movements, and dealer placement. Define a value before including the file to change the default for subsequently created tables.
 
 > **Documentation note:** This documentation was prepared with assistance from an LLM and manually reviewed. Mistakes can still happen. If you find an error, please open an issue in the repository with the relevant page and suggested correction.
